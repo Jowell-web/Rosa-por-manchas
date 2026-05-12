@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Dibujo por Manchas</title>
+  <style>
+    body {
+      background-color: black;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    canvas {
+      border: 2px solid white;
+    }
+  </style>
+</head>
+<body>
+
+<canvas id="canvas" width="800" height="800"></canvas>
+
+<script>
+const canvas = document.getElementById('canvas');
+const ctx = canvas.getContext('2d');
+const img = new Image();
+img.src = "rosa.png"; // Asegúrate de que rosa.png esté en la misma carpeta
+
+const patchSize = 50;
+const delay = 30; // ms
+
+img.onload = () => {
+  const cols = Math.ceil(img.width / patchSize);
+  const rows = Math.ceil(img.height / patchSize);
+  let patches = [];
+
+  // Crear lista de parches (x, y)
+  for (let y = 0; y < rows; y++) {
+    for (let x = 0; x < cols; x++) {
+      patches.push({ x: x * patchSize, y: y * patchSize });
+    }
+  }
+
+  // Dibujar manchas una por una (orden secuencial)
+  let i = 0;
+  const drawNext = () => {
+    if (i >= patches.length) return;
+
+    const p = patches[i];
+    ctx.drawImage(img, p.x, p.y, patchSize, patchSize, p.x, p.y, patchSize, patchSize);
+    i++;
+    setTimeout(drawNext, delay);
+  };
+
+  drawNext();
+};
+</script>
+
+</body>
+</html>
